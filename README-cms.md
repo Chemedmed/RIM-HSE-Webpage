@@ -34,7 +34,7 @@ start editing:
 3. Grant the app access when prompted.
 
 The forms are generated from `.pages.yml`: one entry per language, plus Gallery
-and Clients. Uploaded images land in `images/gallery` or `assets/img`.
+and Clients. Certificates are in a separate private repository (see below). Uploaded images land in `images/gallery` or `assets/img`.
 
 If you would rather not give a third-party app write access, the alternative is
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms) served from an `/admin`
@@ -91,7 +91,11 @@ the lightbox, and that split is done by hand. A photo uploaded straight from a
 phone will be several megabytes and will be served at that size. Either resize
 before uploading, or add a compression step to the workflow.
 
-**Certificate data.** `worker.js` still contains the certificate records in
-plain text in this public repository. That is unrelated to the CMS, and it
-should be moved to Workers KV or a private repository before this goes to
-production.
+**Certificate data.** Certificates are managed separately, in the private
+repository `rim-hse-certificates` — open it in Pages CMS to add, edit, renew or
+revoke certificates. Never add certificate records to this public repository.
+The verification Worker and its deployment also live there; see its README.
+
+Certificates that were once in `worker.js` remain readable in this
+repository's git history until that history is rewritten or the repository is
+made private.
